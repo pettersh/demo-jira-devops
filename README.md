@@ -9,6 +9,12 @@ Agenten leser backloggen, oppretter og planlegger brukerhistorier og oppdaterer 
 
 ℹ️ Repoet er laget for demonstrasjon og er ikke ment for produksjon.
 
+https://github.com/pettersh/demo-jira-devops
+
+![QR-kode til https://github.com/pettersh/demo-jira-devops](docs/images/qr-pettersh-github.png)
+
+
+
 ## Slik henger det sammen
 
 **Problemet:** Vi kopierer saker, akseptansekriterier og status fram og tilbake mellom Jira eller Azure DevOps og editoren.
