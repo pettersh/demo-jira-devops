@@ -19,3 +19,12 @@
 - Spør før du oppretter eller endrer work items, med mindre brukeren tydelig har bedt om det.
 - Jobb kun på `main`. Ikke opprett nye brancher.
 - Ta med work item-ID i commit-meldinger, for eksempel `AB#3`.
+
+## Status for brukerhistorier
+
+- Under planlegging beholdes `New`.
+- Når implementeringen starter, sett status til `Active`.
+- Når agenten har fullført planen og implementeringen, sett status til `Resolved` for gjennomgang og akseptansetest.
+- Hvis gjennomgang eller test avdekker feil, sett status tilbake til `Active`.
+- `Closed` settes manuelt av den som har godkjent akseptansetesten. `Removed` brukes kun når saken ikke lenger skal gjennomføres.
+- Kontroller at overgangene er tillatt, og følg regelen om bekreftelse før statusendringer.

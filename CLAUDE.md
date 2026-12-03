@@ -24,3 +24,12 @@ Hvis serveren sier at innloggingen mangler eller har utløpt, ber du brukeren kj
 - Spør før du oppretter, endrer, flytter eller sletter Jira-saker, med mindre brukeren tydelig har bedt om det.
 - Jobb kun på `main`. Ikke opprett nye brancher.
 - Ta med Jira-saksnøkkelen (f.eks. `PSH-5`) i commit-meldinger når arbeidet hører til en sak.
+
+## Status for brukerhistorier
+
+- Under planlegging beholdes `To Do`.
+- Når implementeringen starter, sett status til `In Progress`.
+- Når agenten har fullført planen og implementeringen, sett status til `In Review` for gjennomgang og akseptansetest.
+- Hvis gjennomgang eller test avdekker feil, sett status tilbake til `In Progress`.
+- `Done` settes manuelt av den som har godkjent akseptansetesten.
+- Kontroller at overgangene er tillatt, og følg regelen om bekreftelse før statusendringer.
