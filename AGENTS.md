@@ -26,5 +26,6 @@
 - Når implementeringen starter, sett status til `Active`.
 - Når agenten har fullført planen og implementeringen, sett status til `Resolved` for gjennomgang og akseptansetest.
 - Hvis gjennomgang eller test avdekker feil, sett status tilbake til `Active`.
+- Når en brukerhistorie, oppgave eller bug settes til `Active`, tilordner du den til brukeren hvis den ikke er tilordnet noen.
 - `Closed` settes manuelt av den som har godkjent akseptansetesten. `Removed` brukes kun når saken ikke lenger skal gjennomføres.
 - Kontroller at overgangene er tillatt, og følg regelen om bekreftelse før statusendringer.

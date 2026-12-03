@@ -31,5 +31,6 @@ Hvis serveren sier at innloggingen mangler eller har utløpt, ber du brukeren kj
 - Når implementeringen starter, sett status til `In Progress`.
 - Når agenten har fullført planen og implementeringen, sett status til `In Review` for gjennomgang og akseptansetest.
 - Hvis gjennomgang eller test avdekker feil, sett status tilbake til `In Progress`.
+- Når en brukerhistorie, oppgave eller bug settes til `In Progress`, tilordner du den til brukeren hvis den ikke er tilordnet noen.
 - `Done` settes manuelt av den som har godkjent akseptansetesten.
 - Kontroller at overgangene er tillatt, og følg regelen om bekreftelse før statusendringer.
