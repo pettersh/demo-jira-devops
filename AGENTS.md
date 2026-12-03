@@ -2,7 +2,7 @@
 
 ## Tilkobling
 
-- Organisasjon: `pettersh`, prosjekt: `DEMO`, team: `<team>`.
+- Organisasjon: `pettersh`, prosjekt: `DEMO`, team: `DEMO Team`.
 - Bruk Azure DevOps MCP-verktøyene for work items, iterasjoner og pull requests.
 - Hvis Azure DevOps-serveren ikke er tilkoblet, be brukeren starte den fra MCP-visningen i VS Code og logge inn med Entra-kontoen.
 

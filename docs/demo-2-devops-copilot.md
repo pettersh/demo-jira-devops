@@ -1,118 +1,57 @@
-# Demo 2: Azure DevOps fra GitHub Copilot i VS Code (11 min)
+# Demo 2: Azure DevOps fra GitHub Copilot (11 min)
 
-**Poenget:** Samme arbeidsflyt som i Demo 1, men med et annet verktøy og et annet system. Konseptene er de samme: en MCP-server og en instruksjonsfil.
+**Poenget:** Samme flyt som i Demo 1, men med Copilot og Azure DevOps. Oppskriften er den samme: en MCP-server og en instruksjonsfil.
 
-> Plassholdere i `<vinkelparenteser>` og work item 1234 må byttes ut med verdier fra Azure DevOps-prosjektet som brukes i demoen.
+Work item er [AB#4 Marker oppgave som fullført](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) i prosjektet DEMO, Sprint 1.
 
 ## Før du starter
 
-- [ ] Azure DevOps-prosjektet har en aktiv iterasjon, en user story med akseptansekriterier og en bug tildelt deg.
-- [ ] Azure DevOps-serveren er startet fra MCP-visningen i VS Code og logget inn med Entra-kontoen.
+- [ ] AB#4 står i New.
+- [ ] Azure DevOps-serveren er startet fra MCP-visningen i VS Code og logget inn.
 - [ ] Copilot Chat står i Agent-modus.
-- [ ] Boards i Azure DevOps er åpent i en nettleserfane.
+- [ ] Sprint 1-tavlen i Azure DevOps er åpen i nettleseren.
 
-## Oppsett å vise (1 min, allerede gjort)
+## 1. Vis oppsettet (2 min)
 
-Microsoft har en remote Azure DevOps MCP-server med Entra ID-pålogging. Den trenger bare noen få linjer i `.vscode/mcp.json`:
+Vis to ting:
 
-```json
-{
-  "servers": {
-    "ado": {
-      "type": "http",
-      "url": "https://mcp.dev.azure.com/<organisasjon>",
-      "headers": {
-        "X-MCP-Toolsets": "wit,work,repos"
-      }
-    }
-  }
-}
-```
+- [.mcp.json](../.mcp.json) på roten kobler Copilot til Azure DevOps. Det er den samme fila som Claude Code bruker i Demo 1, og den har to Azure DevOps-servere:
+  - `ado-remote` er Microsofts remote-server.
+  - `ado-local` er den lokale serveren (`@azure-devops/mcp`).
 
-`X-MCP-Toolsets` begrenser verktøyene til work items, iterasjoner og repoer, så agenten får færre og mer relevante verktøy. Med `"X-MCP-Readonly": "true"` kan du vise en trygg skrivebeskyttet modus.
+- [AGENTS.md](../AGENTS.md) gir Copilot arbeidsregler: prosjekt `DEMO`, spør før endringer, work item-ID i commit-meldingen.
 
-Reserve, hvis remote-serveren ikke er tilgjengelig i organisasjonen (lokal server, krever Node.js 20+):
+Si: «Samme oppskrift som i Demo 1, bare et annet verktøy.»
 
-```json
-{
-  "inputs": [
-    { "id": "ado_org", "type": "promptString", "description": "Azure DevOps-organisasjon" }
-  ],
-  "servers": {
-    "ado": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@azure-devops/mcp", "${input:ado_org}"]
-    }
-  }
-}
-```
-
-## Agentinstruksjon: .github/copilot-instructions.md (1 min)
-
-```markdown
-## Arbeid med Azure DevOps
-- Organisasjon: <org>, prosjekt: <prosjekt>, team: <team>
-- Bruk Azure DevOps MCP-verktøyene til work items, iterasjoner og pull requests.
-- Les akseptansekriteriene i work item før du foreslår en løsning.
-- Ta med work item-ID i commit-meldinger og PR-titler (f.eks. AB#1234).
-- Spør meg før du oppretter eller endrer work items.
-```
-
-Pek på at dette er den samme typen regler som i CLAUDE.md fra Demo 1.
-
-## Demoflyt (8 min, Copilot Chat i Agent-modus)
-
-### 1. Vis verktøyene
-
-Åpne verktøyvelgeren i chatten og vis Azure DevOps-verktøyene. Si: «Dette er det MCP-serveren gir Copilot.»
-
-### 2. Finn arbeid
+## 2. Finn og les work item (3 min)
 
 ```text
-Vis work items som er tildelt meg i nåværende iterasjon.
+Hvilke work items er tildelt meg i Sprint 1? Les AB#4 og lag en kort plan. Ikke skriv kode ennå.
 ```
 
-### 3. Les og planlegg
+Vis at Copilot ber om bekreftelse før den kaller Azure DevOps, og at planen bygger på akseptansekriteriene.
+
+## 3. Gjør jobben (4 min)
 
 ```text
-Hent user story 1234 med akseptansekriterier, og foreslå en implementasjon i dette repoet.
+Sett AB#4 til Active, gjennomfør planen og commit.
 ```
 
-### 4. Implementer
+Vis at commit-meldingen inneholder `AB#4`.
+
+## 4. Oppdater Azure DevOps (2 min)
 
 ```text
-Gjør endringen.
+Legg inn en kort kommentar i AB#4 om hva som er gjort, og sett den til Resolved.
 ```
 
-Vis at commit-meldingen inneholder work item-ID-en, slik instruksjonsfilen sier.
-
-### 5. Oppdater Azure DevOps
-
-```text
-Opprett to tasks under 1234 for det som gjenstår, og legg inn en kommentar med hva som er gjort.
-```
-
-Copilot ber om bekreftelse før verktøykallet. Vis resultatet i Boards i nettleseren.
-
-### 6. Bonus, hvis tid
-
-```text
-Hva er status på de siste pull requestene i repoet?
-```
-
-Du kan også vise en gjenbrukbar promptfil, `.github/prompts/ny-bug.prompt.md`, som kjøres med `/ny-bug` i chatten.
-
-## Poeng å si underveis
-
-- Copilot viser hvert verktøykall og ber om bekreftelse før det endrer noe.
-- Begrens verktøyene med toolsets. Færre verktøy gir bedre valg og mindre kontekst.
-- Den remote serveren støtter i dag VS Code og Visual Studio. Med Claude Code bruker du den lokale serveren.
+Bytt til nettleseren og vis kommentaren og den nye statusen på tavlen.
 
 ## Hvis noe går galt
 
-| Problem | Løsning på stedet |
+| Problem | Løsning |
 |---|---|
 | Innloggingen har gått ut | Start serveren på nytt fra MCP-visningen og logg inn. |
-| Remote-serveren svarer ikke | Bytt til den lokale konfigurasjonen over. |
+| Remote-serveren svarer ikke | Bruk `ado-local` i [.mcp.json](../.mcp.json) i stedet. |
 | Agenten går i feil retning | Trykk Stopp og gi en mer presis prompt. |
+| Koden tar for lang tid | Hopp over steg 3 og gå rett til steg 4. |
