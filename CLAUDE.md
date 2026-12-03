@@ -2,6 +2,11 @@
 
 Demo-repo for å jobbe med Jira fra Claude Code.
 
+## Språk
+
+- Svar utelukkende på norsk
+- Dokumentasjon SKAL skrives på norsk
+
 ## Tilkobling til Jira
 
 - Repoet har sin egen MCP-server, `atlassian`, definert i [.mcp.json](.mcp.json) (Atlassians offisielle server, `https://mcp.atlassian.com/v2/mcp`, OAuth).

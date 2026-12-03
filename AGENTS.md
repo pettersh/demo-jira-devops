@@ -2,6 +2,11 @@
 
 Demo-repo for å jobbe med DevOps fra GitHub Copilot.
 
+## Språk
+
+- Svar utelukkende på norsk
+- Dokumentasjon SKAL skrives på norsk
+
 ## Tilkobling til DevOps
 
 - Organisasjon: `pettersh`, prosjekt: `DEMO`, team: `DEMO Team`.
