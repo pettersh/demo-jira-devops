@@ -29,6 +29,13 @@ Appen er laget for å vise hvordan en AI-agent jobber med Jira-saker. Kravene er
 - Lagring på en server eller synkronisering mellom enheter.
 - Frister, prioritet, kategorier og redigering av en eksisterende oppgave.
 
+### Teknisk løsning
+
+- Appen består av én `index.html` med innebygd CSS og JavaScript, uten rammeverk eller backend.
+- Appen kan åpnes direkte eller vises via en lokal statisk server.
+- Oppgaver og valgt filter lagres i nettleserens `localStorage`. Direkte åpning og `localhost` bruker separat lagring.
+- Enhetstester ligger i en separat testfil og er ikke nødvendig for å kjøre appen.
+
 ## 3. Funksjonelle krav
 
 | ID | Krav | Jira | Azure DevOps |
