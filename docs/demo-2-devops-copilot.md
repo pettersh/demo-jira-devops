@@ -2,7 +2,7 @@
 
 **Poenget:** Samme flyt som i Demo 1, men med Copilot og Azure DevOps. Oppskriften er den samme: en MCP-server og en instruksjonsfil.
 
-Work item er [AB#4 Marker oppgave som fullført](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) i prosjektet DEMO, Sprint 1.
+Work item er [AB#4](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) i prosjektet DEMO, Sprint 1.
 
 ## Før du starter
 

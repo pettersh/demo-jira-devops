@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Jira-epic | [PSH-1 Oppgaveliste](https://pettersh.atlassian.net/browse/PSH-1) |
-| Azure DevOps-epic | |
+| Azure DevOps-epic | [AB#1](https://dev.azure.com/pettersh/DEMO/_workitems/edit/1) |
 | Status | Utkast |
 | Sist oppdatert | 2026-12-03 |
 
@@ -33,11 +33,11 @@ Appen er laget for å vise hvordan en AI-agent jobber med Jira-saker. Kravene er
 
 | ID | Krav | Jira | Azure DevOps |
 |---|---|---|---|
-| K1 | Legge til oppgave med validering | [PSH-5](https://pettersh.atlassian.net/browse/PSH-5) | |
-| K2 | Markere oppgave som fullført | [PSH-6](https://pettersh.atlassian.net/browse/PSH-6) | |
+| K1 | Legge til oppgave med validering | [PSH-5](https://pettersh.atlassian.net/browse/PSH-5) | [AB#3](https://dev.azure.com/pettersh/DEMO/_workitems/edit/3) |
+| K2 | Markere oppgave som fullført | [PSH-6](https://pettersh.atlassian.net/browse/PSH-6) | [AB#4](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) |
 | K3 | Slette oppgave | Ingen egen sak | |
 | K4 | Lagre oppgaver mellom besøk | [PSH-7](https://pettersh.atlassian.net/browse/PSH-7) (bug) | |
-| K5 | Filtrere oppgaver | [PSH-8](https://pettersh.atlassian.net/browse/PSH-8) | |
+| K5 | Filtrere oppgaver | [PSH-8](https://pettersh.atlassian.net/browse/PSH-8) | [AB#6](https://dev.azure.com/pettersh/DEMO/_workitems/edit/6) |
 | K6 | Vise antall gjenstående oppgaver | [PSH-9](https://pettersh.atlassian.net/browse/PSH-9) (bug) | |
 
 ### K1: Legge til oppgave med validering
@@ -114,7 +114,7 @@ PSH-9 beskriver feilen i dag: telleren viser fortsatt «3 igjen» etter sletting
 | IK2 | Appen virker i siste versjon av Chrome, Edge og Firefox. | | |
 | IK3 | All tekst i grensesnittet er på norsk bokmål. | | |
 | IK4 | Alle funksjoner kan brukes med tastatur. Enter legger til en oppgave. | | |
-| IK5 | Kjernelogikken (legge til, validere, fullføre, slette og telle) har enhetstester. | [PSH-10](https://pettersh.atlassian.net/browse/PSH-10) | |
+| IK5 | Kjernelogikken (legge til, validere, fullføre, slette og telle) har enhetstester. | [PSH-10](https://pettersh.atlassian.net/browse/PSH-10) | [AB#8](https://dev.azure.com/pettersh/DEMO/_workitems/edit/8) |
 
 ## 5. Åpne spørsmål
 
