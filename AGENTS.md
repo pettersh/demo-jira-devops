@@ -10,4 +10,5 @@
 
 - Les akseptansekriteriene i et work item før du foreslår eller implementerer en løsning.
 - Spør før du oppretter eller endrer work items, med mindre brukeren tydelig har bedt om det.
-- Ta med work item-ID i commit-meldinger og pull request-titler, for eksempel `AB#1234`.
+- Jobb kun på `main`. Ikke opprett nye brancher.
+- Ta med work item-ID i commit-meldinger, for eksempel `AB#3`.

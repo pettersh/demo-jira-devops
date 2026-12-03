@@ -15,4 +15,5 @@ Hvis serveren sier at innloggingen mangler eller har utløpt, ber du brukeren kj
 ## Arbeidsmåte
 
 - Spør før du oppretter, endrer, flytter eller sletter Jira-saker, med mindre brukeren tydelig har bedt om det.
-- Ta med Jira-saksnøkkelen (f.eks. `ABC-123`) i branch-navn og commit-meldinger når arbeidet hører til en sak.
+- Jobb kun på `main`. Ikke opprett nye brancher.
+- Ta med Jira-saksnøkkelen (f.eks. `PSH-5`) i commit-meldinger når arbeidet hører til en sak.
