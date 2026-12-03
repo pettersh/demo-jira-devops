@@ -12,6 +12,13 @@ Demo-repo for å jobbe med Jira fra Claude Code.
 
 Hvis serveren sier at innloggingen mangler eller har utløpt, ber du brukeren kjøre `/mcp` og velge **atlassian** → **Authenticate**.
 
+## Spesifikasjoner og planer
+
+- Spesifikasjoner skal ligge i `specs/` og ha prefiks `spec-`.
+- Brukerhistorier i spesifikasjonene skal også ligge i Jira.
+- Brukerhistorier skal kun ha funksjonelle akseptansekriterier, maks fem per brukerhistorie, skrevet i Gherkin-format (Given–When–Then).
+- Planer skal kun ligge i repoet, i `plans/`, og ha prefiks `plan-`.
+
 ## Arbeidsmåte
 
 - Spør før du oppretter, endrer, flytter eller sletter Jira-saker, med mindre brukeren tydelig har bedt om det.
