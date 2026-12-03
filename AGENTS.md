@@ -1,13 +1,8 @@
-# Arbeid med Azure DevOps
+# Instruksjoner for GitHub Copilot + Azure DevOps
 
-## Spesifikasjoner og planer
+Demo-repo for å jobbe med DevOps fra GitHub Copilot.
 
-- Spesifikasjoner skal ligge i `specs/` og ha prefiks `spec-`.
-- Brukerhistorier i spesifikasjonene skal også ligge i Azure DevOps.
-- Brukerhistorier skal kun ha funksjonelle akseptansekriterier, maks fem per brukerhistorie.
-- Planer skal kun ligge i repoet, i `plans/`, og ha prefiks `plan-`.
-
-## Tilkobling
+## Tilkobling til DevOps
 
 - Organisasjon: `pettersh`, prosjekt: `DEMO`, team: `DEMO Team`.
 - Bruk Azure DevOps MCP-verktøyene for work items, iterasjoner og pull requests.
@@ -29,3 +24,10 @@
 - Når en brukerhistorie, oppgave eller bug settes til `Active`, tilordner du den til brukeren hvis den ikke er tilordnet noen.
 - `Closed` settes manuelt av den som har godkjent akseptansetesten. `Removed` brukes kun når saken ikke lenger skal gjennomføres.
 - Kontroller at overgangene er tillatt, og følg regelen om bekreftelse før statusendringer.
+
+## Spesifikasjoner og planer
+
+- Spesifikasjoner skal ligge i `specs/` og ha prefiks `spec-`.
+- Brukerhistorier i spesifikasjonene skal også ligge i Azure DevOps.
+- Brukerhistorier skal kun ha funksjonelle akseptansekriterier, maks fem per brukerhistorie.
+- Planer skal kun ligge i repoet, i `plans/`, og ha prefiks `plan-`.
