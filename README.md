@@ -10,7 +10,8 @@ Repoet er laget for demonstrasjon og er ikke ment for produksjon.
 |---|---|
 | [.mcp.json](.mcp.json) | Kobler Claude Code til Atlassians MCP-server, slik at agenten får Jira-verktøy. |
 | [CLAUDE.md](CLAUDE.md) | Arbeidsregler for agenten: hvilket Jira-prosjekt den skal bruke, og når den skal spørre først. |
-| [docs/spec-oppgaveliste.md](docs/spec-oppgaveliste.md) | Kravspesifikasjon for demo-appen Oppgaveliste. |
+| [specs/](specs/) | Kravspesifikasjoner, for eksempel [spec-oppgaveliste.md](specs/spec-oppgaveliste.md) for demo-appen Oppgaveliste. |
+| [plans/](plans/) | Implementasjonsplaner. |
 | [docs/presentasjon.md](docs/presentasjon.md) | Lysbildene til demoen, med talenotater. |
 | [docs/demo-1-jira-claude-code.md](docs/demo-1-jira-claude-code.md) | Demoflyt 1: Jira fra Claude Code. |
 | [docs/demo-2-devops-copilot.md](docs/demo-2-devops-copilot.md) | Demoflyt 2: Azure DevOps fra GitHub Copilot. |

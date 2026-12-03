@@ -3,6 +3,18 @@
     "atlassian": {
       "type": "http",
       "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    "ado-remote": {
+      "type": "http",
+      "url": "https://mcp.dev.azure.com/pettersh",
+      "headers": {
+        "X-MCP-Toolsets": "wit,work"
+      }
+    },
+    "ado-local": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@azure-devops/mcp", "pettersh", "-d", "core", "work", "work-items", "-a", "azcli", "-t", "e998b751-2ce9-457a-9e88-c8c7143daa19"]
     }
   }
 }

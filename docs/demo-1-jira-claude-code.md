@@ -2,7 +2,7 @@
 
 **Poenget:** Claude Code henter saken, planlegger, koder og oppdaterer Jira i én flyt. [CLAUDE.md](../CLAUDE.md) styrer hvordan.
 
-Demoen bruker saken [PSH-5 Legg til oppgave med validering](https://pettersh.atlassian.net/browse/PSH-5) under epicen [PSH-1 Oppgaveliste](https://pettersh.atlassian.net/browse/PSH-1). Kravene står i [spec-oppgaveliste.md](spec-oppgaveliste.md).
+Demoen bruker saken [PSH-5 Legg til oppgave med validering](https://pettersh.atlassian.net/browse/PSH-5) under epicen [PSH-1 Oppgaveliste](https://pettersh.atlassian.net/browse/PSH-1). Kravene står i [specs/spec-oppgaveliste.md](../specs/spec-oppgaveliste.md).
 
 ## Før du starter
 
