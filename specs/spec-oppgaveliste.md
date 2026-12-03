@@ -9,7 +9,7 @@
 
 ## 1. Formål
 
-Oppgaveliste er en enkel todo-app i nettleseren. Brukeren kan legge til oppgaver, markere dem som fullført, slette dem og filtrere listen. Oppgavene skal ligge der når brukeren kommer tilbake.
+Oppgaveliste er en enkel todo-app i nettleseren. Brukeren kan legge til oppgaver, markere dem som fullført og filtrere listen. Oppgavene skal ligge der når brukeren kommer tilbake.
 
 Appen er laget for å vise hvordan en AI-agent jobber med Jira-saker. Kravene er derfor små og avgrensede, og hvert krav peker på én Jira-sak.
 
@@ -17,7 +17,7 @@ Appen er laget for å vise hvordan en AI-agent jobber med Jira-saker. Kravene er
 
 **Med i denne versjonen:**
 
-- Legge til, fullføre og slette oppgaver.
+- Legge til og fullføre oppgaver.
 - Filtrere listen på Alle, Aktive og Fullførte.
 - Vise hvor mange oppgaver som gjenstår.
 - Lagre oppgaver og valgt filter lokalt i nettleseren.
@@ -38,78 +38,150 @@ Appen er laget for å vise hvordan en AI-agent jobber med Jira-saker. Kravene er
 
 ## 3. Funksjonelle krav
 
-| ID | Krav | Jira | Azure DevOps |
+| ID | Brukerhistorie | Jira | Azure DevOps |
 |---|---|---|---|
-| K1 | Legge til oppgave med validering | [PSH-5](https://pettersh.atlassian.net/browse/PSH-5) | [AB#3](https://dev.azure.com/pettersh/DEMO/_workitems/edit/3) |
-| K2 | Markere oppgave som fullført | [PSH-6](https://pettersh.atlassian.net/browse/PSH-6) | [AB#4](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) |
-| K3 | Slette oppgave | Ingen egen sak | |
-| K4 | Lagre oppgaver mellom besøk | [PSH-7](https://pettersh.atlassian.net/browse/PSH-7) (bug) | |
-| K5 | Filtrere oppgaver | [PSH-8](https://pettersh.atlassian.net/browse/PSH-8) | [AB#6](https://dev.azure.com/pettersh/DEMO/_workitems/edit/6) |
-| K6 | Vise antall gjenstående oppgaver | [PSH-9](https://pettersh.atlassian.net/browse/PSH-9) (bug) | |
+| K1 | Som bruker vil jeg legge til oppgaver, slik at jeg husker hva jeg skal gjøre. | [PSH-5](https://pettersh.atlassian.net/browse/PSH-5) | [AB#3](https://dev.azure.com/pettersh/DEMO/_workitems/edit/3) |
+| K2 | Som bruker vil jeg markere oppgaver som fullførte, slik at jeg ser hva jeg har gjort. | [PSH-6](https://pettersh.atlassian.net/browse/PSH-6) | [AB#4](https://dev.azure.com/pettersh/DEMO/_workitems/edit/4) |
+| K3 | Som bruker vil jeg at oppgavene mine skal være lagret, slik at de fortsatt vises når jeg kommer tilbake. | | |
+| K4 | Som bruker vil jeg filtrere oppgavene, slik at jeg enkelt finner dem jeg vil se. | [PSH-8](https://pettersh.atlassian.net/browse/PSH-8) | [AB#6](https://dev.azure.com/pettersh/DEMO/_workitems/edit/6) |
+| K5 | Som bruker vil jeg se hvor mange oppgaver som gjenstår, slik at jeg vet hvor mye jeg har igjen. | | |
 
-### K1: Legge til oppgave med validering
+### K1: Som bruker vil jeg legge til oppgaver, slik at jeg husker hva jeg skal gjøre.
 
-Som bruker vil jeg legge til en oppgave i listen, slik at jeg husker hva jeg skal gjøre.
-
-**Akseptansekriterier:**
-
-1. En tom tittel, eller en tittel med bare mellomrom, blir avvist. Brukeren ser feilmeldingen «Skriv inn en oppgave».
-2. Mellomrom foran og bak i tittelen fjernes før oppgaven lagres.
-3. Tittelen kan ha maks 100 tegn.
-4. Feltet tømmes etter at oppgaven er lagt til.
-
-### K2: Markere oppgave som fullført
-
-Som bruker vil jeg markere en oppgave som fullført, slik at jeg ser hva som er gjort.
+Som bruker vil jeg legge til oppgaver, slik at jeg husker hva jeg skal gjøre.
 
 **Akseptansekriterier:**
 
-1. Hver oppgave har en avkrysningsboks.
-2. En fullført oppgave vises gjennomstreket.
-3. Brukeren kan fjerne avkrysningen for å angre.
+```gherkin
+# language: no
+Egenskap: Legge til oppgaver
 
-### K3: Slette oppgave
+  Scenario: Avvise tom tittel
+    Gitt at tittelen er tom eller bare inneholder mellomrom
+    Når brukeren prøver å legge til oppgaven
+    Så vises «Skriv inn en oppgave»
 
-Som bruker vil jeg slette en oppgave, slik at listen bare viser det som er aktuelt.
+  Scenario: Fjerne mellomrom rundt tittelen
+    Gitt tittelen «  Kjøp melk  »
+    Når brukeren legger til oppgaven
+    Så lagres tittelen som «Kjøp melk»
+
+  Scenario: Begrense tittellengden
+    Gitt en tittel på over 100 tegn
+    Når brukeren prøver å legge til oppgaven
+    Så blir oppgaven avvist
+
+  Scenario: Tømme feltet etter lagring
+    Gitt en gyldig tittel
+    Når brukeren legger til oppgaven
+    Så tømmes feltet
+```
+
+### K2: Som bruker vil jeg markere oppgaver som fullførte, slik at jeg ser hva jeg har gjort.
+
+Som bruker vil jeg markere oppgaver som fullførte, slik at jeg ser hva jeg har gjort.
 
 **Akseptansekriterier:**
 
-1. Hver oppgave har en sletteknapp.
-2. Oppgaven forsvinner fra listen når brukeren trykker på knappen.
+```gherkin
+# language: no
+Egenskap: Fullføre oppgaver
 
-Dette kravet har ingen egen sak i Jira. PSH-9 forutsetter at sletting finnes.
+  Scenario: Vise avkrysningsboks
+    Gitt en oppgave i listen
+    Når oppgaven vises
+    Så har den en avkrysningsboks
 
-### K4: Lagre oppgaver mellom besøk
+  Scenario: Vise fullført oppgave gjennomstreket
+    Gitt en oppgave i listen
+    Når brukeren markerer den som fullført
+    Så vises den gjennomstreket
 
-Oppgavene skal ligge i listen når brukeren laster siden på nytt.
+  Scenario: Angre fullføring
+    Gitt en fullført oppgave
+    Når brukeren fjerner avkrysningen
+    Så vises oppgaven som aktiv
+```
+
+### K3: Som bruker vil jeg at oppgavene mine skal være lagret, slik at de fortsatt vises når jeg kommer tilbake.
+
+Som bruker vil jeg at oppgavene mine skal være lagret, slik at de fortsatt vises når jeg kommer tilbake.
 
 **Akseptansekriterier:**
 
-1. Oppgaver lagres i nettleserens `localStorage`.
-2. Når brukeren legger til «Kjøp melk» og laster siden på nytt (F5), ligger «Kjøp melk» fortsatt i listen.
-3. Fullført-status lagres sammen med oppgaven.
+```gherkin
+# language: no
+Egenskap: Lagre oppgaver mellom besøk
+
+  Scenario: Lagre oppgaver lokalt
+    Gitt en oppgave som legges til
+    Når oppgaven lagres
+    Så lagres den i nettleserens `localStorage`
+
+  Scenario: Beholde oppgaver etter omlasting
+    Gitt at «Kjøp melk» er lagt til
+    Når brukeren laster siden på nytt
+    Så vises «Kjøp melk» fortsatt
+
+  Scenario: Beholde fullført-status
+    Gitt en fullført oppgave
+    Når brukeren laster siden på nytt
+    Så er oppgaven fortsatt fullført
+```
 
 PSH-7 beskriver feilen i dag: listen er tom etter at siden lastes på nytt.
 
-### K5: Filtrere oppgaver
+### K4: Som bruker vil jeg filtrere oppgavene, slik at jeg enkelt finner dem jeg vil se.
 
-Som bruker vil jeg filtrere listen, slik at jeg bare ser oppgavene som er relevante nå.
-
-**Akseptansekriterier:**
-
-1. Tre knapper: Alle, Aktive og Fullførte.
-2. Knappen for det aktive filteret er markert.
-3. Valgt filter huskes når siden lastes på nytt.
-
-### K6: Vise antall gjenstående oppgaver
-
-Appen viser hvor mange oppgaver som ikke er fullført, for eksempel «2 igjen».
+Som bruker vil jeg filtrere oppgavene, slik at jeg enkelt finner dem jeg vil se.
 
 **Akseptansekriterier:**
 
-1. Telleren viser antall oppgaver som ikke er fullført.
-2. Telleren oppdateres når en oppgave legges til, fullføres, angres eller slettes.
-3. Når brukeren legger til tre oppgaver og sletter én, viser telleren «2 igjen».
+```gherkin
+# language: no
+Egenskap: Filtrere oppgaver
+
+  Scenario: Vise filtervalg
+    Gitt at brukeren åpner oppgavelisten
+    Når filtervalgene vises
+    Så finnes Alle, Aktive og Fullførte
+
+  Scenario: Markere aktivt filter
+    Gitt filtervalgene
+    Når brukeren velger et filter
+    Så markeres det valgte filteret
+
+  Scenario: Huske valgt filter
+    Gitt at brukeren har valgt et filter
+    Når siden lastes på nytt
+    Så er det samme filteret valgt
+```
+
+### K5: Som bruker vil jeg se hvor mange oppgaver som gjenstår, slik at jeg vet hvor mye jeg har igjen.
+
+Som bruker vil jeg se hvor mange oppgaver som gjenstår, slik at jeg vet hvor mye jeg har igjen.
+
+**Akseptansekriterier:**
+
+```gherkin
+# language: no
+Egenskap: Vise antall gjenstående oppgaver
+
+  Scenario: Vise antall aktive oppgaver
+    Gitt oppgaver med ulik fullført-status
+    Når telleren vises
+    Så viser den antall oppgaver som ikke er fullført
+
+  Scenario: Oppdatere telleren
+    Gitt oppgaver i listen
+    Når en oppgave legges til, fullføres eller angres
+    Så oppdateres telleren
+
+  Scenario: Vise oppdatert antall etter fullføring
+    Gitt tre aktive oppgaver
+    Når brukeren fullfører én
+    Så viser telleren «2 igjen»
+```
 
 PSH-9 beskriver feilen i dag: telleren viser fortsatt «3 igjen» etter sletting.
 
@@ -121,10 +193,10 @@ PSH-9 beskriver feilen i dag: telleren viser fortsatt «3 igjen» etter sletting
 | IK2 | Appen virker i siste versjon av Chrome, Edge og Firefox. | | |
 | IK3 | All tekst i grensesnittet er på norsk bokmål. | | |
 | IK4 | Alle funksjoner kan brukes med tastatur. Enter legger til en oppgave. | | |
-| IK5 | Kjernelogikken (legge til, validere, fullføre, slette og telle) har enhetstester. | [PSH-10](https://pettersh.atlassian.net/browse/PSH-10) | [AB#8](https://dev.azure.com/pettersh/DEMO/_workitems/edit/8) |
+| IK5 | Kjernelogikken (legge til, validere, fullføre og telle) har enhetstester. | [PSH-10](https://pettersh.atlassian.net/browse/PSH-10) | [AB#8](https://dev.azure.com/pettersh/DEMO/_workitems/edit/8) |
 
 ## 5. Åpne spørsmål
 
-- Skal sletting (K3) ha en egen sak i Jira?
+- Skal sletting tas med i en senere versjon og få en egen sak i Jira?
 - Skal en lang tittel uten mellomrom brytes over flere linjer, eller kuttes med «…»? Dette blir bonusbugen i Demo 1.
 - Hvilket testrammeverk skal PSH-10 bruke?
