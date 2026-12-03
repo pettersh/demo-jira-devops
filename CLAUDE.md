@@ -16,7 +16,7 @@ Hvis serveren sier at innloggingen mangler eller har utløpt, ber du brukeren kj
 
 - Spesifikasjoner skal ligge i `specs/` og ha prefiks `spec-`.
 - Brukerhistorier i spesifikasjonene skal også ligge i Jira.
-- Brukerhistorier skal kun ha funksjonelle akseptansekriterier, maks fem per brukerhistorie, skrevet i Gherkin-format (Given–When–Then).
+- Brukerhistorier skal kun ha funksjonelle akseptansekriterier, maks fem per brukerhistorie.
 - Planer skal kun ligge i repoet, i `plans/`, og ha prefiks `plan-`.
 
 ## Arbeidsmåte
